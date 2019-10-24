@@ -45,20 +45,18 @@ The above would require
   * vocabulary for the communication between the apps
   * Decision as to which OpenID Connect protocol for Solid to use 
 
-The first implementation should work with servers as deployed currently, though it would help [to consider the
-many advantages of wACLs being readable by Apps](https://github.com/solid/web-access-control-spec/issues/75).
+The first implementation should work with currently deployed Solid servers, though it would help [to consider the many advantages of wACLs being readable by Apps](https://github.com/solid/web-access-control-spec/issues/75).
 
 ## 3. Working Beta
+ 
+An early beta would include
 
-At this point, given the previous work, an early beta would require taking decisions given the experience built up
-to then. But it clearly would involve
-
-* A reasonably aesthetic User Interface - and so require help from a designer
-* well enough established ontologies for metadata
+* A well designed User Interface 
+* established (basic) ontologies for metadata
 * Good test coverage
-* ironing out of issues that remain
-* A Browser button to make it easy to add apps
-* adapt a select set of solid apps to work with the App Launcher
+* resolve remaining issues 
+* A Browser button to add apps to the App Launcher 
+* adapt a selected set of Solid apps to work with the App Launcher
 
 ## 4. Further Work
 
