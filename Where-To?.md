@@ -49,7 +49,7 @@ This would require the following initial prototypes to be ready
 Impact on existing servers could be none, though it would help to [consider the
 many advantages of wACLs being readable by Apps](https://github.com/solid/web-access-control-spec/issues/75).
 
-## 3. Working beta
+## 3. Working Beta
 
 At this point given the previous work an early beta would require taking decisions given the experience built up
 to then. But it clearly would involve
