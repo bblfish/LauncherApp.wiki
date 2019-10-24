@@ -1,4 +1,4 @@
-The Launcher App ([described in detail here](https://github.com/solid/authorization-and-access-control-panel/blob/master/Proposals/LauncherApp.md)) brings together a number of features needed by Solid. 
+The Launcher App ([described here](https://github.com/solid/authorization-and-access-control-panel/blob/master/Proposals/LauncherApp.md)) brings together a number of features needed by Solid. 
 
 * By maintaining an App registry it allows the user to have an oversight over the apps she likes to use. The App registry, controlled by the Launcher App, can contain or link to 
   * data about App provenance, creators, bug databases, etc...
@@ -27,22 +27,46 @@ The minimal implementation of the Launcher App would just sign tokens or HTTP he
 
 ## 2. Initial Prototype Implementation
 
-UI framework and prototype
-Ontology decisions
-Communication protocol decisisons
-Implementation for OpenID Connect
-Would require changes to the visibility of wACL rules published by servers
-(open issue on that)
+Having an initial prototype done quickly is important to test out the idea, and make better estimates regarding further work. A prototype would need to have the following:
 
-## 3. Working Prototype
+* A basic UI to 
+  * add apps to the registry
+    * create an AppID for an App
+    * add some space for the apps to Solid
+  * show apps in the registry
+  * allow apps to be launched 
+* Sign tokens or headers for access control to resources [See this comment by Jaxon Creed](https://github.com/solid/authorization-and-access-control-panel/issues/45#issuecomment-538449999).
 
+This would require the following initial prototypes to be ready
 
+* Ontology decisions
+  * App registry ontology
+  * AppID description
+  * for communication between the apps
+
+* Decision as to which OpenID Connect protocol for Solid to use 
+
+Impact on existing servers could be none, though it would help to [consider the
+many advantages of wACLs being readable by Apps](https://github.com/solid/web-access-control-spec/issues/75).
+
+## 3. Working beta
+
+At this point given the previous work an early beta would require taking decisions given the experience built up
+to then. But it clearly would involve
+
+* A reasonably aesthetic User Interface - and so require help from a designer
+* well enough established ontologies for metadata
+* Good test coverage
+* ironing out of issues that remain
+* some way of making it easy to add apps
+* working with a list of apps to see how well they function together
 
 ## 4. Further Work
 
-HTTP Signatures if needed
+* [HTTP Signatures](https://github.com/solid/authentication-panel/blob/master/HttpSignature.md) or similar would make it possible to keep a functionality close to WebID-TLS but be HTTP2.0 compliant. 
+* Consider what [Verifiable Claims WG at W3C](https://www.w3.org/2017/vc/WG/) can bring to improved access control decisions
+* Develop reasoning to make Access Control much more flexible as described in [future work section of 2nd year report](http://co-operating.systems/2019/04/01/PhD_second_year_report.pdf) so as to make use cases of Verifiable Claims Group implementable.
 
-New protocols such as 
 
  
 
