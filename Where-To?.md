@@ -1,6 +1,6 @@
 The Launcher App ([described here](https://github.com/solid/authorization-and-access-control-panel/blob/master/Proposals/LauncherApp.md)) brings together several features needed by Solid. 
 
-* By maintaining an App registry, and presenting it visually, the Launcher App makes it easy to access one's apps. The App registry, controlled by the Launcher App, can contain or link to data
+* By maintaining an App registry, and presenting it visually, the Launcher App makes it easy to access one's apps. The App registry, controlled by the Launcher App, can contain or link to
   * data about App provenance, creators, bug databases, ...
   * data describing how to launch the App (iframe, new tab, separate window, ...) on different platforms (e.g. mobile, laptop, home computer)
   * user preferences such as
@@ -8,7 +8,7 @@ The Launcher App ([described here](https://github.com/solid/authorization-and-ac
     * authentication policies for the user to reduce the cognitive burden of having to make access control decisions (and so avoid pop-up fatigue)
   * a set of user identifiers (WebIDs, WebKeys, ...), [Verifiable Claims](https://www.w3.org/2017/vc/WG/), OpenID Connect endpoints,  and which ones can be used by each App to authenticate
   * a log of authentication events to allow the user to have some oversight over what an App is doing
-* It can give each App instance an Identity (an AppId), and provide space for the App's working files
+* It can give each App instance an Identity (an AppId is a subset of WebIDs), and provide space for the App's working files
 * Enable Access Control Requests for an App to a resource, 
   * by working out which Claims would best be suited for successful authentication to a resource (WebID, Drivers Licence, Age Credential? ...) given the wACL rules linked from a resource  as well as the user's preferences
   * provide authentication to resources for each App, by signing tokens or headers when needed and allowed by the user's preferences.
@@ -17,16 +17,16 @@ We want to be able to have an operational App quickly. Such an App will allow us
 
 ## 1. Exploratory stage
 
-This repository has already shown that the [Windows.postMessage](https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage)  allows communication between a launcher and the launched apps from remote origins.  We should build this out and verify that it works as per spec on browsers from different operating systems.
+[This repository](https://github.com/bblfish/LauncherApp) has already shown that the [Windows.postMessage](https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage)  allows communication between a launcher and the launched apps from remote origins opened in IFrames, new Tabs or even new browswer windows. We should build this out and verify that it works as per spec on browsers from different operating systems.
 
-I tested the creation and secure storing of public/private keys as well as the authentication of apps using the W3C standardised [Web Crypto API](https://github.com/scala-js/scala-js-dom/blob/master/src/main/scala/org/scalajs/dom/crypto/Crypto.scala) in [rww-scala-js](https://github.com/read-write-web/rww-scala-js) repository for a server using [HTTP-Signature](https://github.com/solid/authentication-panel/blob/master/HttpSignature.md). We should investigate how this would function with OpenID Connect as used by Solid, starting with [Jaxon Creed's comment on signing tokens](https://github.com/solid/authorization-and-access-control-panel/issues/45#issuecomment-538449999).
+I tested the creation and secure storing of public/private keys as well as the authentication of apps using the W3C standardised [Web Crypto API](https://github.com/scala-js/scala-js-dom/blob/master/src/main/scala/org/scalajs/dom/crypto/Crypto.scala) in [rww-scala-js](https://github.com/read-write-web/rww-scala-js) repository for a server using [HTTP-Signature](https://github.com/solid/authentication-panel/blob/master/HttpSignature.md). We should investigate how this would function with OpenID Connect as used by Solid, starting with [Jaxon Creed's comment on signing tokens](https://github.com/solid/authorization-and-access-control-panel/issues/45#issuecomment-538449999)).
 
 It would help to also check out some further technical options beyond signing tokens or HTTP headers for an App. 
 Would it be possible for the Launcher App to take further control of all data fetched on the web using  Web or Service Workers? 
 
 ## 2. Initial Prototype Implementation
 
-Having an initial prototype done quickly is essential to test the idea,  make better estimates regarding further work and guide other processes in the Solid community. A prototype would need to have the following:
+Having an initial prototype is essential to test the idea,  make better estimates regarding further work and guide other processes in the Solid community. A prototype would need to have the following:
 
 * A basic UI to 
   * add apps to the registry
@@ -34,7 +34,7 @@ Having an initial prototype done quickly is essential to test the idea,  make be
     * add some space for the apps to Solid
   * show apps in the registry
   * allow launching of Apps
-* Sign tokens or headers for access control to resources. ([See Jaxon Creed'd comment](https://github.com/solid/authorization-and-access-control-panel/issues/45#issuecomment-538449999)).
+* Sign tokens or headers for access control to resources using OpenID Connect [See this comment by Jaxon Creed](https://github.com/solid/authorization-and-access-control-panel/issues/45#issuecomment-538449999) and if servers implement HTTP-Sig with that too.
 
 The above would require 
   * App registry ontology
@@ -54,14 +54,15 @@ to then. But it clearly would involve
 * well enough established ontologies for metadata
 * Good test coverage
 * ironing out of issues that remain
-* some way of making it easy to add apps
-* working with a list of apps to see how well they function together
+* A Browser button to make it easy to add apps
+* adapt a select set of solid apps to work with the App Launcher
 
 ## 4. Further Work
 
 * [HTTP Signatures](https://github.com/solid/authentication-panel/blob/master/HttpSignature.md) or similar would make it possible to keep a functionality close to WebID-TLS but be HTTP2.0 compliant. 
-* Consider the features enabled by work at the [Verifiable Claims WG at W3C](https://www.w3.org/2017/vc/WG/).
+* Consider what [Verifiable Claims WG at W3C](https://www.w3.org/2017/vc/WG/) can bring to improved access control decisions
 * Develop reasoning to make Access Control much more flexible as described in [future work section of 2nd-year report](http://co-operating.systems/2019/04/01/PhD_second_year_report.pdf) to make use cases of Verifiable Claims Group implementable.
+* Consider similar frameworks for the Desktop, Android, and iOS.
 
 
  
