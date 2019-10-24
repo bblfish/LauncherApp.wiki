@@ -1,3 +1,5 @@
+## Overview of App Launcher benefits
+
 The Launcher App ([described here](https://github.com/solid/authorization-and-access-control-panel/blob/master/Proposals/LauncherApp.md)) brings together several features needed by Solid. 
 
 * By maintaining an App registry, and presenting it visually, the Launcher App makes it easy to access one's apps. The App registry, controlled by the Launcher App, can contain or link to
@@ -61,7 +63,16 @@ to then. But it clearly would involve
 
 * [HTTP Signatures](https://github.com/solid/authentication-panel/blob/master/HttpSignature.md) or similar would make it possible to keep a functionality close to WebID-TLS but be HTTP2.0 compliant. 
 * Consider what [Verifiable Claims WG at W3C](https://www.w3.org/2017/vc/WG/) can bring to improved access control decisions
-* Develop reasoning to make Access Control much more flexible as described in [future work section of 2nd-year report](http://co-operating.systems/2019/04/01/PhD_second_year_report.pdf) to make use cases of Verifiable Claims Group implementable.
+* Develop reasoning to make Access Control much more flexible as described in [future work section of 2nd-year report](http://co-operating.systems/2019/04/01/PhD_second_year_report.pdf). This would allow
+  * acls to flexibly describe groups of agents that can be given access
+     * people who can prove they are over a certain age
+     * people who can prove they have a drivers licence,
+     * friends of someone's friends
+     * extended family, ...
+  * acls to describe relations of groups to sets of resources described by regular expressions or by attriubtes 
+   (a group of users can access any resource that is part of a given project)
+  * enable use cases from the Verifiable Claims WG 
+* prove the security of the implementation
 * Consider similar frameworks for the Desktop, Android, and iOS.
 
 
