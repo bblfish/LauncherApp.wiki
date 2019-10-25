@@ -73,8 +73,8 @@ An early beta would require
   * wACLs to describe relations of groups to sets of resources described by regular expressions or by attriubtes 
    (a group of users can access any resource that is part of a given project, or bird pictures, etc. This is also known as attibute based access control)
   * enable use cases from the Verifiable Claims WG 
-* prove the security of the implementation using formal methods that fit the architecture of the web,
-* develop similar frameworks for the Desktop, Android and iOS.
+* Prove the security of the implementation using formal methods that fit the architecture of the web,
+* Develop similar frameworks for the Desktop, Android and iOS.
 
 
  
