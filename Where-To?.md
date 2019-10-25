@@ -1,3 +1,9 @@
+Currently every Solid App needs to build it's own logic for access control decisions. This limits the ability for access control to evolve quickly to address the many interesting use cases Solid is designed for, such as allowing access to friends of a friends of someone, age based verification, etc... Each App being on the same footing it is not easy or possible for App instances [to be distinguished by a Resource Server from their Origin](https://github.com/solid/authentication-panel/issues/18#issuecomment-534539775). Furthermore for an App to be able to get access to space on a Pod, it needs to follow publicly available information ([see App Discoverability](https://github.com/solid/solid/blob/master/proposals/app-discovery.md)) which the user may prefers to keep private. Finally the various identities a user may wish to use need to be available to each App, which can easily leak that information to their origin. 
+
+What is missing is in short a most trusted app that the user can rely on to keep protected information secret (a flexible keychain), keep track of App preferences to limit their ability to authenticate to remote resources, reduce consent fatigue by automating authentication decisions as specified in user policy files, and simply to present the user with his preferred apps and their settings on different platforms. 
+
+We first presenting its advantages of the Launcher App in greater detail, and then how to get to a working implementation in 4 steps.
+
 ## Overview of App Launcher benefits
 
 The Launcher App ([described here](https://github.com/solid/authorization-and-access-control-panel/blob/master/Proposals/LauncherApp.md)) brings together several features needed by Solid. 
