@@ -2,7 +2,7 @@ Currently every Solid App needs to build it's own logic for access control decis
 
 What is missing is in short a most trusted app that the user can rely on to keep protected information secret (a flexible keychain), keep track of App preferences to limit their ability to authenticate to remote resources, reduce consent fatigue by automating authentication decisions as specified in user policy files, and simply to present the user with his preferred apps and their settings on different platforms. 
 
-We first presenting the advantages of the Launcher App in greater detail, and then how to get to a working implementation in 4 steps.
+We first presenting the advantages of the Launcher App in greater detail, then detail how to get to a minimal working implementation in 3 steps with a 4th step for future work.
 
 ## Overview of App Launcher benefits
 
