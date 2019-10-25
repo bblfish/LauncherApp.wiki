@@ -39,7 +39,7 @@ A prototype would need to have the following:
     * add some space for the apps to Solid
   * show apps in the registry
   * allow launching of Apps
-* Sign tokens or headers for access control to resources using OpenID Connect [See this comment by Jaxon Creed](https://github.com/solid/authorization-and-access-control-panel/issues/45#issuecomment-538449999) and if servers implement HTTP-Sig with that too.
+* Sign tokens or headers for access control to resources using OpenID Connect ([See Jaxon Creed's comment](https://github.com/solid/authorization-and-access-control-panel/issues/45#issuecomment-538449999)) and if servers implement [HTTP-Sig](https://github.com/solid/authentication-panel/blob/master/HttpSignature.md) with that too.
 
 The above would require 
   * App registry ontology
