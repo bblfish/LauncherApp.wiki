@@ -2,17 +2,18 @@
 
 The Launcher App ([described here](https://github.com/solid/authorization-and-access-control-panel/blob/master/Proposals/LauncherApp.md)) brings together several features needed by Solid. 
 
-* By maintaining an App registry, and presenting it visually, the Launcher App makes it easy to access one's apps. The App registry, controlled by the Launcher App, can contain or link to
-  * data about App provenance, creators, bug databases, ...
+* By maintaining an App registry, and presenting it visually, the Launcher App makes it easy to access one's apps, without the list of apps each person uses needing to be public. (The Registry may be visible only to the Launcher App).
+The App registry [see [app config](https://github.com/solid/solid/blob/master/proposals/app-discovery.md) and [app discovery](https://github.com/solid/solid/blob/master/proposals/app-discovery.md), controlled by the Launcher App, can contain or link to
+  * an App Manifest, containing data about App provenance, creators, bug databases, ...
   * data describing how to launch the App (iframe, new tab, separate window, ...) on different platforms (e.g. mobile, laptop, home computer)
   * user preferences such as
     * restrictions on where the App can authenticate to
-    * authentication policies for the user to reduce the cognitive burden of having to make access control decisions in order to avoid pop-up fatigue.
+    * [authentication policies](https://github.com/solid/authorization-and-access-control-panel/issues/50) for the user to reduce the cognitive burden of having to make access control decisions in order to avoid pop-up fatigue.
   * a set of user identifiers (WebIDs, WebKeys, ...), [Verifiable Claims](https://www.w3.org/2017/vc/WG/), OpenID Connect endpoints with which Apps can authenticate.
   * a log of authentication events for a better oversight of what an App is doing
-* It can give each App instance an Identity (an AppId is a subset of WebIDs), and provide space for the App's working files
+* It can give each App instance an Identity (an AppId), and provide space for the App's working files
 * Enable Access Control Requests for an App to a resource, 
-  * by working out which Claims would best be suited for successful authentication to a resource (WebID, Drivers Licence, Age Credential? ...) given the wACL rules linked from a resource  as well as the user's preferences
+  * by working out which of the user's set of claims would best be suited for successful authentication to a resource (WebID, Drivers Licence, Age Credential? ...) given the published wACL for that resource
   * provide authentication to resources for each App, by signing tokens or headers [when allowed by the user's policies](https://github.com/solid/authorization-and-access-control-panel/issues/50).
 
 
