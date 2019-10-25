@@ -10,10 +10,11 @@ The App registry (see [app config](https://github.com/solid/solid/blob/master/pr
     * restrictions on where the App can authenticate to
     * [authentication policies](https://github.com/solid/authorization-and-access-control-panel/issues/50) for the user to reduce the cognitive burden of having to make access control decisions in order to avoid consent fatigue.
   * a set of user identifiers (WebIDs, WebKeys, ...), [Verifiable Claims](https://www.w3.org/2017/vc/WG/), OpenID Connect endpoints with which Apps can authenticate.
-  * a log of authentication events for a better oversight of what an App is doing
+  * a log of authentication events to make the authentication history transparent to the user
+  * allow an App to delegate to another (unknown to it) App content that it does not know how to display
 * It can give each App instance an Identity (an AppId), and provide space for the App's working files
 * Enable Access Control Requests for an App to a resource, 
-  * by working out which of the user's set of claims would best be suited for successful authentication to a resource (WebID, Drivers Licence, Age Credential? ...) given the published wACL for that resource [see issue 75 of wACL spec](https://github.com/solid/web-access-control-spec/issues/75),
+  * by working out which of the user's set of claims would best be suited for successful authentication to a resource (WebID, Drivers Licence, Age Credential? ...) given the published wACL for that resource ([see issue 75 of wACL spec](https://github.com/solid/web-access-control-spec/issues/75)),
   * provide authentication to resources for each App, by signing tokens or headers [when allowed by the user's policies](https://github.com/solid/authorization-and-access-control-panel/issues/50).
 
 
@@ -50,30 +51,30 @@ The first implementation should work with currently deployed Solid servers, thou
 
 ## 3. Working Beta
  
-An early beta would include
+An early beta would require
 
-* A well designed User Interface 
-* established (basic) ontologies for metadata
-* Good test coverage
-* resolve remaining issues 
-* A Browser button to add apps to the App Launcher 
+* a well designed and useable User Interface (requiring help from a designer) 
+* established (basic) ontologies for App metadata for the Manifest, discovery, etc..
+* good test coverage,
+* resolve remaining issues, 
+* a browser button to add apps to the App Launcher in one click,
 * adapt a selected set of Solid apps to work with the App Launcher
 
 ## 4. Further Work
 
-* [HTTP Signatures](https://github.com/solid/authentication-panel/blob/master/HttpSignature.md) or similar would make it possible to keep a functionality close to WebID-TLS but be HTTP2.0 compliant. 
-* Consider what [Verifiable Claims WG at W3C](https://www.w3.org/2017/vc/WG/) can bring to improved access control decisions
+* [HTTP Signatures](https://github.com/solid/authentication-panel/blob/master/HttpSignature.md) or similar would make it possible to keep a functionality close to WebID-TLS whilst being HTTP2.0 compliant. This would require implementation of the server (as done 4 years ago in [rww-play](https://github.com/read-write-web/rww-play/blob/dev/app/rww/auth/HttpAuthentication.scala#L78))
+* The [Verifiable Claims WG at W3C](https://www.w3.org/2017/vc/WG/) aims to build a standard for attribute based authentication (eg. age based claims). This will integration into the wACL rules, and server and client reasoning to be developed to follow proofs.
 * Develop reasoning to make Access Control much more flexible as described in [future work section of 2nd-year report](http://co-operating.systems/2019/04/01/PhD_second_year_report.pdf). This would allow
-  * acls to flexibly describe groups of agents that can be given access
+  * wACLs to flexibly describe groups of agents that can be given access:
      * people who can prove they are over a certain age
      * people who can prove they have a drivers licence,
      * friends of someone's friends
      * extended family, ...
-  * acls to describe relations of groups to sets of resources described by regular expressions or by attriubtes 
-   (a group of users can access any resource that is part of a given project)
+  * wACLs to describe relations of groups to sets of resources described by regular expressions or by attriubtes 
+   (a group of users can access any resource that is part of a given project, or bird pictures, etc. This is also known as attibute based access control)
   * enable use cases from the Verifiable Claims WG 
-* prove the security of the implementation
-* Consider similar frameworks for the Desktop, Android, and iOS.
+* prove the security of the implementation using formal methods that fit the architecture of the web,
+* develop similar frameworks for the Desktop, Android and iOS.
 
 
  
